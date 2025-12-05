@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Countdown Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="timer-card">
+            <h1 class="title">倒數計時</h1>
+            
+            <div class="display-container">
+                <div id="timer-display" class="timer-display">00:00</div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <input type="number" id="input-minutes" min="0" max="99" placeholder="00" value="2">
+                    <label for="input-minutes">分</label>
+                </div>
+                <div class="separator">:</div>
+                <div class="input-wrapper">
+                    <input type="number" id="input-seconds" min="0" max="59" placeholder="00" value="10">
+                    <label for="input-seconds">秒</label>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-start" class="btn btn-primary">開始</button>
+                <button id="btn-pause" class="btn btn-secondary" disabled>暫停</button>
+                <button id="btn-reset" class="btn btn-outline">重置</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
