@@ -24,7 +24,10 @@ function speak(text) {
     if (synth.speaking) {
         synth.cancel();
     }
-    const utterance = new SpeechSynthesisUtterance(text);
+    // Format numbers to be read digit-by-digit (e.g., "59" -> "5 9")
+    // This ensures "59" is read as "wǔ jiǔ" instead of "wǔ shí jiǔ"
+    const spokenText = String(text).replace(/\d/g, '$& ');
+    const utterance = new SpeechSynthesisUtterance(spokenText);
     // Try to find a Chinese voice
     const zhVoice = voices.find(voice => voice.lang.includes('zh-TW') || voice.lang.includes('zh-CN'));
     if (zhVoice) {
@@ -51,17 +54,17 @@ function tick() {
     }
 
     totalSeconds--;
-    
+
     const m = Math.floor(totalSeconds / 60);
     const s = totalSeconds % 60;
-    
+
     updateDisplay(m, s);
 
     // Speech Logic
     // 1. If seconds is 0 and minutes > 0, speak minutes (e.g., "2分")
     if (s === 0 && m > 0) {
         speak(`${m}分`);
-    } 
+    }
     // 2. If seconds > 0, speak seconds (e.g., "59", "10", "1")
     else if (s > 0) {
         speak(`${s}`);
@@ -87,16 +90,16 @@ function tick() {
     // If I start at 2:10.
     // If I speak "10" immediately, then wait 1s, then 2:09, speak "9".
     // That matches "10, 9, 8...".
-    
+
     // However, the logic inside `tick` runs AFTER 1 second.
     // So I should handle the "start" speech separately or adjust logic.
-    
+
     // Also, the "2分" case.
     // 2:01 -> speak "1".
     // 2:00 -> speak "2分".
     // 1:59 -> speak "59".
     // This matches user request: "...3, 2, 1, 2分, 59...".
-    
+
     // So the only question is the very first number.
     // If I set 2:10. User expects "10".
     // I will add a speak call in the Start button handler for the initial second.
@@ -104,26 +107,26 @@ function tick() {
 
 function startTimer() {
     if (isRunning) return;
-    
+
     const m = parseInt(inputMinutes.value) || 0;
     const s = parseInt(inputSeconds.value) || 0;
-    
+
     if (totalSeconds === 0) {
         // Only set from inputs if we are starting fresh or reset
         totalSeconds = m * 60 + s;
     }
-    
+
     if (totalSeconds <= 0) return;
 
     isRunning = true;
     updateControls();
-    
+
     // Speak immediately?
     // User: "2分10秒, 会讲10..."
     // Yes, speak the current second immediately.
     const currentS = totalSeconds % 60;
     const currentM = Math.floor(totalSeconds / 60);
-    
+
     if (currentS === 0 && currentM > 0) {
         speak(`${currentM}分`);
     } else if (currentS > 0) {
@@ -152,7 +155,7 @@ function resetTimer() {
     // Actually startTimer logic checks if totalSeconds === 0.
     // If I reset, I want to go back to input values.
     // Let's just clear totalSeconds so startTimer recalculates.
-    totalSeconds = 0; 
+    totalSeconds = 0;
 }
 
 function updateControls() {
@@ -179,11 +182,11 @@ updateDisplay(parseInt(inputMinutes.value), parseInt(inputSeconds.value));
 // Input listeners to update display immediately if not running
 inputMinutes.addEventListener('input', () => {
     if (!isRunning) {
-        updateDisplay(parseInt(inputMinutes.value)||0, parseInt(inputSeconds.value)||0);
+        updateDisplay(parseInt(inputMinutes.value) || 0, parseInt(inputSeconds.value) || 0);
     }
 });
 inputSeconds.addEventListener('input', () => {
     if (!isRunning) {
-        updateDisplay(parseInt(inputMinutes.value)||0, parseInt(inputSeconds.value)||0);
+        updateDisplay(parseInt(inputMinutes.value) || 0, parseInt(inputSeconds.value) || 0);
     }
 });
